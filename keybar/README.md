@@ -44,7 +44,7 @@ Send and some editing actions depend on the app you are writing in. See [Known l
 
 KeyBar requires Android 10 or later.
 
-1. On your Android device, open the [Releases](../../../releases) page and download the latest APK.
+1. On your Android device, open the [Releases](../../../releases) page and download the latest KeyBar APK.
 2. Open the downloaded file. If Android asks, allow your browser or file manager to install unknown apps.
 3. Tap **Install**.
 

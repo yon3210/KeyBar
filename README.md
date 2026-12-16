@@ -22,6 +22,8 @@ Android apps that provide only editing buttons, for fixing, breaking, pasting an
 
 Neither app has the internet permission, and neither stores or sends what you type. If you are unsure, start with KeyBar, which is easier to set up.
 
+Download the APKs from [Releases](../../releases).
+
 ## Source layout
 
 ```

@@ -25,10 +25,11 @@ Tested on a Galaxy Z Flip7 (One UI, Android 17) with Samsung Keyboard. The butto
 
 ## Setup
 
-1. Install and start [Shizuku](https://shizuku.rikka.app/). It has to be started again after every reboot.
-2. Open KeyBar Cover, tap **Accessibility service** and turn it on. If Android blocks this as a restricted setting, allow it from the menu at the top right of the app info screen.
-3. Tap **Shizuku** and allow access.
-4. Close the phone and tap a text field on the cover screen. The bar appears.
+1. On the phone, open the [Releases](../../../releases) page, then download and install the latest KeyBar Cover APK.
+2. Install and start [Shizuku](https://shizuku.rikka.app/). It has to be started again after every reboot.
+3. Open KeyBar Cover, tap **Accessibility service** and turn it on. If Android blocks this as a restricted setting, allow it from the menu at the top right of the app info screen.
+4. Tap **Shizuku** and allow access.
+5. Close the phone and tap a text field on the cover screen. The bar appears.
 
 ## Usage
 

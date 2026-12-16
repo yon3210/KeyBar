@@ -25,10 +25,11 @@ Galaxy Z Flip7（One UI、Android 17）で、Samsungキーボードと一緒に�
 
 ## 準備
 
-1. [Shizuku](https://shizuku.rikka.app/)を入れて起動します。端末を再起動するたびに、Shizukuの起動が必要です。
-2. KeyBar Coverを開き、**Accessibility service** をタップして有効にします。「制限付き設定」と表示されて有効にできないときは、アプリ情報の右上のメニューから許可します。
-3. **Shizuku** をタップして許可します。
-4. 端末を閉じ、カバー画面で入力欄をタップすると、バーが出ます。
+1. Z Flip7で[Releases](../../../releases)ページを開き、最新のKeyBar CoverのAPKをダウンロードしてインストールします。
+2. [Shizuku](https://shizuku.rikka.app/)を入れて起動します。端末を再起動するたびに、Shizukuの起動が必要です。
+3. KeyBar Coverを開き、**Accessibility service** をタップして有効にします。「制限付き設定」と表示されて有効にできないときは、アプリ情報の右上のメニューから許可します。
+4. **Shizuku** をタップして許可します。
+5. 端末を閉じ、カバー画面で入力欄をタップすると、バーが出ます。
 
 ## 使い方
 
