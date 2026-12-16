@@ -51,6 +51,8 @@ The APKs are created in `keybar/build/outputs/apk/debug/` and `cover/build/outpu
 
 ## License
 
-The license for the source in this repository has not been decided yet.
+Copyright 2026 yon3210
+
+The source in this repository is licensed under the [Apache License 2.0](LICENSE).
 
 Button icons are from [Lucide](https://lucide.dev) ([LICENSE-lucide.txt](LICENSE-lucide.txt)). Other third-party libraries are listed in each app's README.

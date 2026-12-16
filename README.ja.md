@@ -49,6 +49,8 @@ APKは `keybar/build/outputs/apk/debug/` と `cover/build/outputs/apk/debug/` �
 
 ## ライセンス
 
-このリポジトリのソースのライセンスは、まだ決まっていません。
+Copyright 2026 yon3210
+
+このリポジトリのソースは、[Apache License 2.0](LICENSE)で公開しています。
 
 ボタンのアイコンは[Lucide](https://lucide.dev)です（[LICENSE-lucide.txt](LICENSE-lucide.txt)）。ほかの外部ライブラリは、各アプリの説明に載せています。
