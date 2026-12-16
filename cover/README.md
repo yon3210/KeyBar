@@ -4,7 +4,11 @@
 
 # KeyBar Cover
 
+**Your voice typing companion on the cover screen.**
+
 English | [日本語](README.ja.md)
+
+[Compare apps](../README.md) · [Setup](#setup)
 
 </div>
 
@@ -25,7 +29,7 @@ Tested on a Galaxy Z Flip7 (One UI, Android 17) with Samsung Keyboard. The butto
 
 ## Setup
 
-1. On the phone, open the [Releases](../../../releases) page, then download and install the latest KeyBar Cover APK.
+1. On your phone, download [KeyBarCover-1.0.1.apk](https://github.com/yon3210/KeyBar/releases/download/cover-v1.0.1/KeyBarCover-1.0.1.apk). Open the file and tap **Install**.
 2. Install and start [Shizuku](https://shizuku.rikka.app/). It has to be started again after every reboot.
 3. Open KeyBar Cover, tap **Accessibility service** and turn it on. If Android blocks this as a restricted setting, allow it from the menu at the top right of the app info screen.
 4. Tap **Shizuku** and allow access.

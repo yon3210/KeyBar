@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/icon.svg" width="96" alt="KeyBar"> <img src="docs/images/icon-cover.svg" width="96" alt="KeyBar Cover">
+<img src="docs/images/icon.svg" width="80" alt="KeyBar"> <img src="docs/images/icon-cover.svg" width="80" alt="KeyBar Cover">
 
 # KeyBar
 
@@ -10,19 +10,81 @@
 
 </div>
 
-音声入力アプリで書いた文章の修正、改行、貼り付け、送信などを補助する、編集ボタンだけのAndroidアプリです。文字キーと音声認識機能はありません。このリポジトリには2つのアプリが入っています。
+いつもの音声入力アプリで話したあと、**カーソルを戻す、余分な一文字を消す、改行して送る**。KeyBarは、そのためのボタンを小さなバーにまとめたAndroidキーボードです。
 
-| | KeyBar | KeyBar Cover |
-|---|---|---|
-| 用途 | ふだんの画面で使う補助キーボード | Galaxy Z Flip7を閉じたまま、カバー画面で使う編集バー |
-| しくみ | Androidの標準的なキーボード（IME） | ユーザー補助サービスと[Shizuku](https://shizuku.rikka.app/) |
-| Android | 10以降 | 13以降 |
-| 権限 | なし | ユーザー補助サービスとShizukuの許可が必要 |
-| 説明 | [keybar/README.ja.md](keybar/README.ja.md) | [cover/README.ja.md](cover/README.ja.md) |
+<p align="center">
+  <img src="docs/images/docked.png" width="31%" alt="画面下に固定"> <img src="docs/images/horizontal.png" width="31%" alt="入力欄の上に横置き"> <img src="docs/images/vertical.png" width="31%" alt="右端に縦置き">
+</p>
 
-どちらもインターネットの権限を持たず、入力内容の保存や送信はしません。迷ったら、準備が簡単なKeyBarから試してください。
+<p align="center">
+  左から、下部に固定・横型フローティング・縦型フローティング。<br>
+Galaxy Z Flip7で撮影。丸いマイクは別の音声入力アプリのボタンです。
+</p>
 
-APKは[Releases](../../releases)からダウンロードできます。
+## どちらを使う？
+
+迷ったら **KeyBar（通常版）** から。Galaxy Z Flip7を閉じたまま使う場合は、別アプリの **KeyBar Cover** を選んでください。
+
+> **Coverを入れる前に** — Coverは「物理キーボード」の「画面キーボードを表示」をオフにします。外付けキーボードにも影響し、自動では元に戻りません。 [端末に加える変更](cover/README.ja.md#端末に加える変更)
+
+<table>
+<thead>
+<tr>
+  <th width="24%"></th>
+  <th width="38%">KeyBar（通常版）</th>
+  <th width="38%">KeyBar Cover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>使う画面</td>
+  <td>スマホのメイン画面</td>
+  <td>Galaxy Z Flip7のカバー画面</td>
+</tr>
+<tr>
+  <td>必要な環境</td>
+  <td>Android 10以上</td>
+  <td>Android 13以上・Samsungキーボード</td>
+</tr>
+<tr>
+  <td>初期設定</td>
+  <td>キーボードとして有効化</td>
+  <td>ユーザー補助とShizukuの許可</td>
+</tr>
+<tr>
+  <td>ダウンロード</td>
+  <td><a href="https://github.com/yon3210/KeyBar/releases/download/keybar-v1.1.1/KeyBar-1.1.1.apk"><strong>↓ 1.1.1 APK</strong></a></td>
+  <td><a href="https://github.com/yon3210/KeyBar/releases/download/cover-v1.0.1/KeyBarCover-1.0.1.apk"><strong>↓ 1.0.1 APK</strong></a></td>
+</tr>
+<tr>
+  <td>インストール方法</td>
+  <td><a href="keybar/README.ja.md#インストール方法">KeyBar</a></td>
+  <td><a href="cover/README.ja.md#準備">KeyBar Cover</a></td>
+</tr>
+</tbody>
+</table>
+
+[すべてのリリース](https://github.com/yon3210/KeyBar/releases) · 両アプリとも文字キーや音声認識機能はありません。インターネット権限を持たず、入力内容を保存・送信しません。
+
+## KeyBarで文章を仕上げる
+
+1. APKを開いてインストールし、KeyBarの **Enable KeyBar** で有効にします。
+2. **Current keyboard** でKeyBarを選び、**Input test** をタップします。
+3. いつものアプリで音声入力し、矢印でカーソルを移動します。**…** をタップすると、元に戻す、コピー、貼り付けなどのボタンが2段目に開きます。
+
+<p align="center">
+  <img src="docs/images/docked-open.png" width="280" alt="2段目を開いたKeyBar">
+</p>
+
+## KeyBar Coverで端末を閉じたまま編集する
+
+カメラ横の4つのボタンで、送信、改行、削除、メニューの展開ができます。**…** をタップするとカメラの上に編集ボタンが並び、長押しすると一時的に標準キーボードで文字を打てます。
+
+<p align="center">
+  <img src="docs/images/cover.png" width="43%" alt="カバー画面の左下に4つのボタン"> <img src="docs/images/cover-open.png" width="48%" alt="展開した編集ボタン">
+</p>
+
+インストール後は[Shizuku](https://shizuku.rikka.app/)を起動し、Coverで **Accessibility service** を有効にして **Shizuku** を許可します。端末の再起動後はShizukuを起動し直してください。
 
 ## ソースの構成
 
