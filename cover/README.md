@@ -12,6 +12,10 @@ A small bar for editing text on the cover screen of a closed Galaxy Z Flip7, mea
 
 On the cover screen, the standard keyboard hides most of the display. While the phone is closed, KeyBar Cover connects a virtual hardware keyboard to it. Samsung Keyboard then shrinks to its suggestion strip, and the editing buttons appear in the free space beside the cameras.
 
+<img src="../docs/images/cover.png" width="360" alt="KeyBar Cover showing the Send, New line, Backspace and … buttons at the bottom left of the cover screen">
+
+The cover screen of a Z Flip7. The four buttons at the bottom left are KeyBar Cover. The round microphone button belongs to a separate voice input app.
+
 > [!IMPORTANT]
 > This app changes settings on your phone through [Shizuku](https://shizuku.rikka.app/). Read [Changes to your phone](#changes-to-your-phone) before you use it.
 
@@ -29,6 +33,9 @@ Tested on a Galaxy Z Flip7 (One UI, Android 17) with Samsung Keyboard. The butto
 ## Usage
 
 - **Compact bar:** Send, New line, Backspace and **…** appear to the left of the cameras. **…** opens the other buttons in one row above the cameras.
+
+  <img src="../docs/images/cover-open.png" width="360" alt="KeyBar Cover with the other buttons open">
+
 - **Typing by hand:** Long-press **…** to disconnect the virtual keyboard for a while and use the standard keyboard. Long-press again, or open or close the phone, to go back.
 - **Use when:** Closed, Always or Off.
 - **Compact bar beside camera:** Turn this off to use a bar shaped like KeyBar instead. You can drag it to make it float.
@@ -60,6 +67,7 @@ If the standard keyboard still shows all its keys, the app closes it with the Ba
 - After a reboot, the app does not work until Shizuku is started again. Starting it through wireless debugging needs a Wi-Fi connection.
 - Send and some editing actions depend on the app you are writing in.
 - The bar is drawn over the app and may cover part of it.
+- The floating button of a voice input app has disappeared from the cover screen in some cases. The cause is under investigation. Turning that app off and on again in the phone's accessibility settings brought it back.
 - The settings screen is in English only.
 
 ## How it works
