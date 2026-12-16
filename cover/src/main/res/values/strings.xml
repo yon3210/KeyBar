@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">KeyBar Cover</string>
+    <string name="service_description">Shows the KeyBar edit buttons over the cover screen while a text field is in use, and edits that field. Nothing you type is stored or sent.</string>
+</resources>

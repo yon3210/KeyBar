@@ -1,0 +1,12 @@
+<resources>
+    <color name="bar">#1B1C1E</color>
+    <color name="icon">#E8E9EB</color>
+    <color name="key_pressed">#40FFFFFF</color>
+    <!-- 設定画面 -->
+    <color name="screen">#141513</color>
+    <color name="card">#222421</color>
+    <color name="title">#E9E7E0</color>
+    <color name="subtle">#A6A89F</color>
+    <color name="button">#3A3D38</color>
+    <color name="field">#1A1C19</color>
+</resources>

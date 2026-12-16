@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 権限は一切要求しない（INTERNET も無いので外部送信はできない） -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 使用中のキーボード名を表示するために、他の IME が見えるようにする（権限ではない） -->
+    <queries><intent><action android:name="android.view.InputMethod" /></intent></queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="KeyBar"
+        android:theme="@style/AppTheme">
+
+        <activity android:name=".SetupActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".KeyBarService"
+            android:exported="true"
+            android:label="KeyBar"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter><action android:name="android.view.InputMethod" /></intent-filter>
+            <meta-data android:name="android.view.im" android:resource="@xml/method" />
+        </service>
+    </application>
+</manifest>
