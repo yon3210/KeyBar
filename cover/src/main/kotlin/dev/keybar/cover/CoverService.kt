@@ -195,9 +195,10 @@ class CoverService : AccessibilityService() {
     /**
      * 仮想キーボードをつないでいても、標準キーボードが全部のキーを出すアプリがある（Spark など）。
      * 閉じても Aqua Voice のボタンと入力先は残るので、「戻る」で閉じる。候補欄だけのときは何もしない。
+     * つないだ直後は標準キーボードが自分で引っ込む途中で、「戻る」がアプリに届いて終了させてしまうので、収まるまで待つ。
      */
     private fun closeFullKeyboard(top: Int) {
-        if (paused || !VirtualKeyboard.connected) return
+        if (paused || !VirtualKeyboard.settled) return
         val screen = bar?.layout?.screenHeight ?: return
         if (screen - top < screen * FULL_KEYBOARD) return
         val now = SystemClock.uptimeMillis()

@@ -35,6 +35,9 @@ object VirtualKeyboard {
         }
     @Volatile var connected = false
         private set
+    /** つないだ後、標準キーボードが引っ込むなどの動きが収まったか */
+    var settled = false
+        private set
     /** 端末の「画面キーボードを表示」をオフにできたか */
     var screenKeyboardHidden = true
         private set
@@ -65,6 +68,10 @@ object VirtualKeyboard {
         changed()
         retryLater()
     }
+    private val settle = Runnable {
+        settled = connected
+        changed()
+    }
     private val retry = Runnable { if (wanted && !connected) sync() }
 
     fun init(context: Context) {
@@ -86,7 +93,10 @@ object VirtualKeyboard {
     fun sync() {
         val service = service
         when {
-            shizuku != Access.READY -> connected = false
+            shizuku != Access.READY -> {
+                connected = false
+                settled = false
+            }
             service != null -> apply(service, wanted)
             wanted && !binding -> bind()
         }
@@ -119,6 +129,8 @@ object VirtualKeyboard {
         handler.post {
             if (service !== this.service) return@post   // 途中でサービスが入れ替わった
             connected = connect && failure == null
+            handler.removeCallbacks(settle)
+            settled = connected && !isNew
             error = failure?.let { it.message ?: it.javaClass.simpleName }
             if (failure != null) retryLater()
             changed()
@@ -134,6 +146,7 @@ object VirtualKeyboard {
         handler.post {
             screenKeyboardHidden = failure == null
             changed()
+            handler.postDelayed(settle, HIDE_MS)
         }
     }
 
@@ -148,9 +161,11 @@ object VirtualKeyboard {
 
     private fun lost() {
         handler.removeCallbacks(timeout)
+        handler.removeCallbacks(settle)
         service = null
         binding = false
         connected = false
+        settled = false
         changed()
         // Shizuku が動いたままサービスだけ落ちたときは、少し待ってからつなぎ直す
         handler.postDelayed(::sync, RETRY_MS)
@@ -161,5 +176,6 @@ object VirtualKeyboard {
     private const val TIMEOUT_MS = 15_000L
     private const val RETRY_MS = 2_000L
     private const val SETTLE_MS = 1_000L
+    private const val HIDE_MS = 500L
     private const val FAILED_RETRY_MS = 10_000L
 }
