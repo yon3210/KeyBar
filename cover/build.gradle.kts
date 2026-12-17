@@ -8,8 +8,8 @@ android {
         applicationId = "dev.keybar.cover"
         minSdk = 33   // Accessibility Service 用の入力 API が Android 13 から
         targetSdk = 37
-        versionCode = 13
-        versionName = "1.0.2"
+        versionCode = 14
+        versionName = "1.0.3"
     }
     buildFeatures { aidl = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }

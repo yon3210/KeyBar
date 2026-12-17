@@ -3,11 +3,11 @@ package dev.keybar.core
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.ColorStateList
+import android.graphics.Bitmap
+import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
-import android.graphics.PorterDuff
-import android.graphics.PorterDuffColorFilter
 import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.RippleDrawable
 import android.os.Handler
@@ -112,7 +112,9 @@ class KeyRows(
 /** アイコンだけのボタン */
 @SuppressLint("ViewConstructor", "AppCompatCustomView")
 class KeyButton(context: Context, icon: Int) : ImageButton(context) {
-    private var outline: Paint? = null
+    private var hasShadow = false
+    private var shadow: Bitmap? = null
+    private val shadowAt = IntArray(2)
 
     init {
         setImageDrawable(LayerDrawable(arrayOf(context.getDrawable(icon))))   // 大きさを後から変えられるようにする
@@ -129,25 +131,43 @@ class KeyButton(context: Context, icon: Int) : ImageButton(context) {
         // ImageView は画像の大きさを覚えているので、入れ直して読み直させる
         setImageDrawable(null)
         setImageDrawable(icon)
+        shadow = null
     }
 
-    /** 背景なしで、どんな画面の上にも置けるようにする。細い黒の縁は黒い画面では見えず、明るい画面でだけ白いアイコンを見分けられるようにする */
+    /** 背景なしで、どんな画面の上にも置けるようにする。ぼかした影は黒い画面では見えず、明るい画面でだけ白いアイコンを見分けられるようにする */
     fun useOnAnyBackground() {
         imageTintList = ColorStateList.valueOf(Color.WHITE)
         (background as? RippleDrawable)?.setColor(ColorStateList.valueOf(0x55888888))
-        outline = Paint().apply { colorFilter = PorterDuffColorFilter(Color.BLACK, PorterDuff.Mode.SRC_IN) }
+        hasShadow = true
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        shadow = null
     }
 
     override fun onDraw(canvas: Canvas) {
-        outline?.let { paint ->
-            val d = resources.displayMetrics.density * 0.75f
-            for ((x, y) in listOf(-d to 0f, d to 0f, 0f to -d, 0f to d)) {
-                canvas.saveLayer(null, paint)
-                canvas.translate(x, y)
-                super.onDraw(canvas)
-                canvas.restore()
-            }
+        if (hasShadow) {
+            val blurred = shadow ?: createShadow().also { shadow = it }
+            // 線が細く、ぼかすと薄くなるので、重ねて濃くする
+            repeat(2) { canvas.drawBitmap(blurred, shadowAt[0].toFloat(), shadowAt[1] + dp(SHADOW_DROP_DP), SHADOW_PAINT) }
         }
         super.onDraw(canvas)
+    }
+
+    /** アイコンの形をぼかしたもの */
+    private fun createShadow(): Bitmap {
+        val icon = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        super.onDraw(Canvas(icon))
+        val blur = Paint().apply { maskFilter = BlurMaskFilter(dp(SHADOW_BLUR_DP), BlurMaskFilter.Blur.NORMAL) }
+        return icon.extractAlpha(blur, shadowAt)
+    }
+
+    private fun dp(value: Float) = value * resources.displayMetrics.density
+
+    private companion object {
+        const val SHADOW_BLUR_DP = 2.5f
+        const val SHADOW_DROP_DP = 0.5f
+        val SHADOW_PAINT = Paint().apply { color = Color.BLACK }
     }
 }
