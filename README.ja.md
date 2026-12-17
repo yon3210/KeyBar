@@ -54,7 +54,7 @@ Galaxy Z Flip7で撮影。丸いマイクは別の音声入力アプリのボタ
 <tr>
   <td>ダウンロード</td>
   <td><a href="https://github.com/yon3210/KeyBar/releases/download/keybar-v1.1.1/KeyBar-1.1.1.apk"><strong>↓ 1.1.1 APK</strong></a></td>
-  <td><a href="https://github.com/yon3210/KeyBar/releases/download/cover-v1.0.1/KeyBarCover-1.0.1.apk"><strong>↓ 1.0.1 APK</strong></a></td>
+  <td><a href="https://github.com/yon3210/KeyBar/releases/download/cover-v1.0.3/KeyBarCover-1.0.3.apk"><strong>↓ 1.0.3 APK</strong></a></td>
 </tr>
 <tr>
   <td>インストール方法</td>

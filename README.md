@@ -54,7 +54,7 @@ Start with **KeyBar** for everyday use. Choose the separate **KeyBar Cover** app
 <tr>
   <td>Download</td>
   <td><a href="https://github.com/yon3210/KeyBar/releases/download/keybar-v1.1.1/KeyBar-1.1.1.apk"><strong>↓ 1.1.1 APK</strong></a></td>
-  <td><a href="https://github.com/yon3210/KeyBar/releases/download/cover-v1.0.1/KeyBarCover-1.0.1.apk"><strong>↓ 1.0.1 APK</strong></a></td>
+  <td><a href="https://github.com/yon3210/KeyBar/releases/download/cover-v1.0.3/KeyBarCover-1.0.3.apk"><strong>↓ 1.0.3 APK</strong></a></td>
 </tr>
 <tr>
   <td>Installation</td>
